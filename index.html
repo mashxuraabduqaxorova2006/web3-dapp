@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web3.js Smart Kontrakt Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div class="app-container">
+      <header class="glass-header">
+        <h1>Web3 DApp <span class="badge">Vite</span></h1>
+        <button id="connect-btn" class="btn btn-primary">
+          <span class="btn-icon">🦊</span> MetaMask-ga Ulanish
+        </button>
+      </header>
+      
+      <main class="dashboard">
+        <!-- Error & Success Notifications -->
+        <div id="notification-area"></div>
+
+        <section class="card glass-card">
+          <h2>1. Kontrakt Sozlamalari</h2>
+          <div class="input-group">
+            <label for="contract-address">Kontrakt Adresi (Address):</label>
+            <input type="text" id="contract-address" placeholder="0x123..." autocomplete="off"/>
+          </div>
+          <button id="load-contract-btn" class="btn btn-secondary">Kontraktni Yuklash</button>
+          <div class="status-text" id="contract-status"></div>
+        </section>
+
+        <div class="grid-2">
+          <!-- View Function -->
+          <section class="card glass-card">
+            <h2>2. Ma'lumotni O'qish (View)</h2>
+            <p class="subtitle">Kontraktdagi getValue() funksiyasini chaqirish</p>
+            <button id="read-btn" class="btn btn-outline" disabled>O'qish (Read Info)</button>
+            <div class="result-box">
+              <span>Natija: </span>
+              <strong id="read-result">-</strong>
+            </div>
+          </section>
+
+          <!-- Write Function -->
+          <section class="card glass-card">
+            <h2>3. Tranzaksiya Yuborish (Send)</h2>
+            <p class="subtitle">Kontraktdagi setValue(value) ni ishga tushirish</p>
+            
+            <div class="input-group">
+              <label for="new-value">Yangi Qiymat:</label>
+              <input type="number" id="new-value" placeholder="Raqam kiriting..." />
+            </div>
+
+            <div class="gas-settings">
+              <div class="input-group">
+                <label for="gas-limit">Gas Limit:</label>
+                <input type="number" id="gas-limit" value="3000000" />
+              </div>
+              <div class="input-group">
+                <label for="gas-price">Gas Price (Gwei):</label>
+                <input type="number" id="gas-price" value="20" />
+              </div>
+            </div>
+
+            <button id="send-btn" class="btn btn-primary" disabled>Tranzaksiya Yuborish</button>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
